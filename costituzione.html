@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costituzione, Leggi Internazionali e Bioetica</title>
+    <style>
+        /* RESET E VARIABILI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --text-main: #1e293b;
+            --primary: #0284c7;
+            --primary-dark: #0f172a;
+            --accent: #06b6d4;
+            --accent-light: #22d3ee;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --bg-fallback: #f0f4f8;
+            --nav-bg: rgba(15, 23, 42, 0.95);
+            --text-nav: #f1f5f9;
+        }
+
+        /* VARIABILI PER LA DARK MODE */
+        [data-theme="dark"] {
+            --text-main: #f1f5f9;
+            --primary: #38bdf8;
+            --primary-dark: #f8fafc;
+            --accent: #22d3ee;
+            --accent-light: #06b6d4;
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --bg-fallback: #0f172a;
+            --nav-bg: rgba(2, 6, 23, 0.95);
+            --text-nav: #f1f5f9;
+        }
+
+        body {
+            position: relative;
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: var(--bg-fallback);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* SFONDO SFOCATO REATTIVO AL TEMA */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('https://fai-website.imgix.net/uploads/2018/12/13145213/Photo-credit-Max-Garc%CC%A7ia.jpg?crop=fit&w=1400&auto=format,compress') no-repeat center fixed;
+            background-size: cover;
+            filter: blur(5px);
+            transform: scale(1.03);
+            transition: filter 0.3s;
+        }
+
+        [data-theme="dark"] body::before {
+            filter: blur(5px) brightness(0.4);
+        }
+
+        header {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200') no-repeat center center/cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        nav a {
+            color: var(--text-nav);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover {
+            color: var(--accent-light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            margin-bottom: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(2px);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* CONTENITORE BASE CARD */
+        .article-box {
+            padding: 20px 20px 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: background-color 0.3s;
+        }
+
+        [data-theme="light"] .article-box { background: rgba(248, 250, 252, 0.85); }
+        [data-theme="dark"] .article-box { background: rgba(30, 41, 59, 0.7); }
+
+        /* --- STILE ITALIA --- */
+        h2.it-title {
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        h2.it-title::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 5px;
+            border-radius: 2px;
+            background: linear-gradient(to right, #009246 33%, #f1f2f1 33%, #f1f2f1 66%, #ce2b37 66%);
+        }
+
+        .box-it::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            background: linear-gradient(to bottom, #009246 33%, #ffffff 33%, #ffffff 66%, #ce2b37 66%);
+        }
+
+        /* --- STILE EUROPA --- */
+        h2.eu-title {
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        h2.eu-title::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 5px;
+            border-radius: 2px;
+            background: linear-gradient(to right, #003399 75%, #ffcc00 75%);
+        }
+
+        .box-eu::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            background: linear-gradient(to bottom, #003399 0%, #002266 100%);
+            border-right: 2px solid #ffcc00;
+        }
+
+        /* STRUTTURA ELEMENTI INTERNI */
+        .article-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .analysis {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .analysis strong {
+            color: var(--primary);
+        }
+
+        /* PANNELLO STRUMENTI LATERALE (SINISTRA) */
+        .sidebar-tools {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2000;
+        }
+
+        /* GRUPPO DI PULSANTI SU/GIÙ A DESTRA */
+        .right-scroll-tools {
+            position: fixed;
+            right: 20px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2000;
+        }
+
+        .tool-btn {
+            background: var(--nav-bg);
+            color: white;
+            border: 1px solid var(--accent-light);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tool-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+        }
+
+        /* INDICATORE VERTICALE DI AVANZAMENTO (DESTRA) */
+        .progress-container-vertical {
+            position: fixed;
+            right: 40px;
+            top: 15%;
+            width: 6px;
+            height: 50%;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            z-index: 2000;
+        }
+
+        [data-theme="dark"] .progress-container-vertical { background: rgba(255, 255, 255, 0.1); }
+
+        .progress-bar-vertical {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to bottom, var(--accent-light), var(--primary));
+            border-radius: 10px;
+            transition: height 0.1s linear;
+        }
+
+        footer {
+            background-color: rgba(15, 23, 42, 0.95);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar-tools { left: 10px; top: auto; bottom: 20px; transform: none; flex-direction: row; }
+            .right-scroll-tools { right: 10px; bottom: 20px; }
+            .progress-container-vertical { display: none; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div class="sidebar-tools">
+        <button class="tool-btn" id="btn-theme" onclick="toggleTheme()" title="Cambia Modalità">🌓</button>
+        <button class="tool-btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="Schermo Intero">📺</button>
+    </div>
+
+    <div class="right-scroll-tools">
+        <button class="tool-btn" id="btn-scroll-top" onclick="scrollToTop()" title="Torna in Alto">▲</button>
+        <button class="tool-btn" id="btn-scroll-bottom" onclick="scrollToBottom()" title="Vai in Fondo">▼</button>
+    </div>
+
+    <div class="progress-container-vertical">
+        <div class="progress-bar-vertical" id="myBar"></div>
+    </div>
+
+    <nav>
+        <a href="index.html">← Torna alla pagina principale</a>
+    </nav>
+
+    <header>
+        <h1>Diritto, Costituzione e le Leggi Internazionali sulla Bioetica</h1>
+        <p>I fondamenti normativi nazionali e sovranazionali che tutelano la dignità umana e regolano la ricerca.</p>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2 class="it-title">I Principi Costituzionali Italiani</h2>
+            <p style="margin-bottom: 25px;">La Costituzione Italiana dedica particolare attenzione alla tutela dell'individuo di fronte alla scienza e alla medicina attraverso tre articoli fondamentali:</p>
+
+            <div class="article-box box-it">
+                <div class="article-title">Articolo 2 — I Diritti Inviolabili</div>
+                <p><em>"La Repubblica riconosce e garantisce i diritti inviolabili dell'uomo, sia come singolo sia nelle formazioni sociali ove si svolge la sua personalità..."</em></p>
+                <div class="analysis">
+                    <strong>Nesso con la Bioetica:</strong> Protegge il diritto alla vita e all'integrità fisica e psichica. Stabilisce che la dignità della persona precede e vincola qualsiasi tipo di sperimentazione o progresso biotecnologico.
+                </div>
+            </div>
+
+            <div class="article-box box-it">
+                <div class="article-title">Articolo 32 — Il Diritto alla Salute e Autodeterminazione</div>
+                <p><em>"La Repubblica tutela la salute come fondamentale diritto dell'individuo e interesse della collettività, e garantisce cure gratuite agli indigenti. Nessuno può essere obbligato a un determinato trattamento sanitario se non per disposizione di legge. La legge non può in nessun caso violare i limiti imposti dal rispetto della persona umana."</em></p>
+                <div class="analysis">
+                    <strong>Nesso con la Bioetica:</strong> È il pilastro cardine. Bilancia il dovere dello Stato di proteggere la popolazione (es. vaccinazioni e contenimento dei patogeni) con la libertà del singolo di rifiutare una cura (consenso informato). Vieta tassativamente gli esperimenti coatti, segnando il confine democratico invalicabile calpestato invece dai totalitarismi del Novecento.
+                </div>
+            </div>
+
+            <div class="article-box box-it">
+                <div class="article-title">Articolo 33 — Libertà della Scienza</div>
+                <p><em>"L'arte e la scienza sono libere e libero ne è l'insegnamento..."</em></p>
+                <div class="analysis">
+                    <strong>Nesso con la Bioetica:</strong> Garantisce che la ricerca scientifica e le biotecnologie non debbano subire censure ideologiche o politiche da parte dello Stato. Tuttavia, questa libertà trova un limite invalicabile proprio nell'Articolo 32 (rispetto assoluto della dignità umana).
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="eu-title">Il Quadro Giuridico Internazionale ed Europeo</h2>
+            <p style="margin-bottom: 25px;">L'ordinamento italiano non agisce da solo. In base all'<strong>Articolo 11</strong> e all'<strong>Articolo 117</strong> della nostra Costituzione, l'Italia recepisce e si adegua ai trattati sovranazionali per garantire uno standard bioetico globale:</p>
+
+            <div class="article-box box-eu">
+                <div class="article-title">La Dichiarazione di Helsinki (1964)</div>
+                <p>Adottata dall'Associazione Medica Mondiale, è il documento internazionale di riferimento per la <strong>sperimentazione clinica sull'uomo</strong>. Stabilisce che gli interessi e il benessere del soggetto coinvolto nella ricerca devono sempre prevalere sul solo interesse della scienza o della società.</p>
+            </div>
+
+            <div class="article-box box-eu">
+                <div class="article-title">La Convenzione di Oviedo (1997)</div>
+                <p>Promossa dal Consiglio d'Europa, è l'unico <strong>trattato internazionale e vincolante</strong> interamente dedicato alla bioetica. Protegge l'essere umano contro ogni abuso derivante dalle applicazioni della biologia e della medicina.</p>
+                <div class="analysis">
+                    <strong>Punti Chiave:</strong> Vieta espressamente la clonazione riproduttiva degli esseri umani, vieta l'uso di tecniche di ingegneria genetica volte a modificare la linea germinale (ereditabile) e proibisce di utilizzare parti del corpo umano per trarne profitto economico.
+                </div>
+            </div>
+
+            <div class="article-box box-eu">
+                <div class="article-title">Carta dei Diritti Fondamentali dell'UE (Articolo 3)</div>
+                <p>Sancisce il <em>"Diritto all'integrità della persona"</em> nell'ambito della medicina e della biologia. Introduce l'obbligo del consenso libero e informato, il divieto delle pratiche eugenetiche di selezione delle persone e il divieto di fare del corpo umano una fonte di guadagno.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="it-title">Il Comitato Nazionale per la Bioetica (CNB)</h2>
+            <p>In Italia, l'organo ufficiale incaricato di formulare pareri guidati sia dai principi costituzionali che dai trattati sovranazionali è il <strong>CNB</strong> (istituito nel 1990). Il suo compito è esaminare i complessi dilemmi etici legati alle nuove tecnologie — come l'editing genomico via CRISPR, l'uso delle cellule staminali, l'intelligenza artificiale in medicina e l'equità nella distribuzione globale dei vaccini — traducendo le leggi scritte in linee guida pratiche per scienziati, medici e legislatori.</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Di Martino Luigi.</p>
+    </footer>
+
+    <script>
+        // Gestione della barra di avanzamento verticale
+        window.onscroll = function() { updateProgress() };
+
+        function updateProgress() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.height = scrolled + "%";
+        }
+
+        // Funzioni di Scroll (Inizio e Fine Pagina)
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToBottom() {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Funzione Dark Mode
+        function toggleTheme() {
+            var body = document.body;
+            var currentTheme = body.getAttribute("data-theme");
+            if (currentTheme === "dark") {
+                body.setAttribute("data-theme", "light");
+            } else {
+                body.setAttribute("data-theme", "dark");
+            }
+        }
+
+        // Funzione Schermo Intero (Fullscreen)
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    alert(`Errore nell'attivazione dello schermo intero: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+    </script>
+
+</body>
+</html>
+

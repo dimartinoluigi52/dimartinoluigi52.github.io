@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biotecnologia, Patogeni e Bioetica</title>
+   
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* RESET E VARIABILI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --text-main: #1e293b;
+            --primary: #0284c7;
+            --primary-dark: #0f172a;
+            --accent: #06b6d4;
+            --accent-light: #22d3ee;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --bg-fallback: #f0f4f8;
+            --nav-bg: rgba(15, 23, 42, 0.95);
+            --text-nav: #f1f5f9;
+        }
+
+        /* VARIABILI PER LA DARK MODE */
+        [data-theme="dark"] {
+            --text-main: #f1f5f9;
+            --primary: #38bdf8;
+            --primary-dark: #f8fafc;
+            --accent: #22d3ee;
+            --accent-light: #06b6d4;
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --bg-fallback: #0f172a;
+            --nav-bg: rgba(2, 6, 23, 0.95);
+            --text-nav: #f1f5f9;
+        }
+
+        body {
+            position: relative;
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: var(--bg-fallback);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* STRATO PER SFOCARE SOLO L'IMMAGINE DI SFONDO */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('https://getwallpapers.com/wallpaper/full/1/7/d/860165-free-biology-wallpapers-2560x1600.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(5px);
+            transform: scale(1.03);
+            transition: filter 0.3s;
+        }
+
+        [data-theme="dark"] body::before {
+            filter: blur(5px) brightness(0.4);
+        }
+
+        /* INTESTAZIONE CON TITOLO BEN VISIBILE */
+        header {
+            background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)),
+                        url('https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1200') no-repeat center center/cover;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* NAVBAR STRUTTURATA CON FLEXBOX */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav a {
+            color: var(--text-nav);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-light);
+        }
+
+        .nav-it {
+            border-left: 2px solid rgba(255, 255, 255, 0.2);
+            padding-left: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .flag-img {
+            width: 24px;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            vertical-align: middle;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            margin-bottom: 45px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(2px);
+            transition: background-color 0.3s, box-shadow 0.3s;
+            scroll-margin-top: 90px; /* Impedisce alla navbar di coprire i titoli nello scroll */
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            border-bottom: 4px solid var(--accent-light);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* Stile griglia interna a 4 colonne per la cinetica */
+        .grid-cinetica {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: rgba(248, 250, 252, 0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 25px;
+            border-radius: 16px;
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        [data-theme="light"] .card { background: rgba(248, 250, 252, 0.9); }
+        [data-theme="dark"] .card { background: rgba(30, 41, 59, 0.7); border-color: rgba(255,255,255,0.1); }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .section-img {
+            width: 100%;
+            height: 300px;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            background-color: white;
+        }
+
+        [data-theme="dark"] .section-img {
+            filter: brightness(0.9) contrast(1.1);
+        }
+
+        /* Box formula specifico al centro */
+        .formula-box {
+            text-align: center;
+            font-size: 1.3rem;
+            background: rgba(2, 132, 199, 0.08);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(2, 132, 199, 0.2);
+        }
+        [data-theme="dark"] .formula-box { background: rgba(56, 189, 248, 0.1); }
+
+        /* PANNELLO STRUMENTI LATERALE */
+        .sidebar-tools {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2000;
+        }
+
+        .right-scroll-tools {
+            position: fixed;
+            right: 20px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2000;
+        }
+
+        .tool-btn {
+            background: var(--nav-bg);
+            color: white;
+            border: 1px solid var(--accent-light);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tool-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+        }
+
+        .progress-container-vertical {
+            position: fixed;
+            right: 40px;
+            top: 15%;
+            width: 6px;
+            height: 50%;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            z-index: 2000;
+        }
+
+        [data-theme="dark"] .progress-container-vertical { background: rgba(255, 255, 255, 0.1); }
+
+        .progress-bar-vertical {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to bottom, var(--accent-light), var(--primary));
+            border-radius: 10px;
+            transition: height 0.1s linear;
+        }
+
+        .fun-fact-interactive {
+            background: rgba(255, 251, 235, 0.9);
+            border: 1px dashed #f59e0b;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+        [data-theme="dark"] .fun-fact-interactive { background: rgba(251, 191, 36, 0.1); border-color: #f59e0b; color: #f1f5f9; }
+
+        .fun-fact-btn {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .fun-fact-btn:hover { background: #d97706; }
+
+        .fun-fact-content {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #fde68a;
+            font-size: 0.95rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .disease-box {
+            background: rgba(248, 250, 252, 0.1);
+            border: 1px solid rgba(0,0,0,0.08);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        [data-theme="light"] .disease-box { background: rgba(248, 250, 252, 0.9); }
+        [data-theme="dark"] .disease-box { background: rgba(30, 41, 59, 0.4); border-color: rgba(255,255,255,0.1); }
+       
+        .disease-box h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.3rem; }
+        .disease-sublist { margin-left: 10px; margin-top: 5px; }
+        .vaccine-list { display: flex; flex-direction: column; gap: 20px; }
+
+        .vaccine-type {
+            background: rgba(248, 250, 252, 0.1);
+            border-left: 6px solid var(--primary);
+            padding: 25px;
+            border-radius: 12px;
+        }
+        [data-theme="light"] .vaccine-type { background: rgba(248, 250, 252, 0.9); }
+        [data-theme="dark"] .vaccine-type { background: rgba(30, 41, 59, 0.4); }
+
+        .example-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
+            color: #0369a1;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .timeline { position: relative; margin: 30px 0; padding: 0; list-style: none; }
+        .timeline-item { padding-left: 35px; border-left: 3px dashed var(--accent-light); position: relative; margin-bottom: 35px; }
+        .timeline-item::before { content: ''; position: absolute; left: -10px; top: 6px; background: white; width: 14px; height: 14px; border-radius: 50%; border: 4px solid var(--primary); }
+        .time-date { font-weight: 800; color: var(--primary); font-size: 1.3rem; display: inline-block; cursor: pointer; background: #e0f2fe; padding: 2px 10px; border-radius: 6px; transition: all 0.2s ease; margin-bottom: 8px; }
+        [data-theme="dark"] .time-date { color: #0f172a; background: #38bdf8; }
+       
+        .history-popup { display: none; background: #0f172a; color: #f1f5f9; padding: 15px; border-radius: 10px; margin-top: 10px; margin-bottom: 15px; font-size: 0.95rem; border-left: 4px solid var(--accent-light); animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        ul { list-style: none; }
+        ul li { position: relative; padding-left: 25px; margin-bottom: 12px; }
+        ul li::before { content: "🧬"; position: absolute; left: 0; top: 0; }
+
+        footer { background-color: rgba(15, 23, 42, 0.95); color: white; text-align: center; padding: 30px; margin-top: 60px; }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; padding: 15px; align-items: center; }
+            .nav-links { justify-content: center; gap: 15px; }
+            .nav-it { border-left: none; padding-left: 0; }
+            .sidebar-tools { left: 10px; top: auto; bottom: 20px; transform: none; flex-direction: row; }
+            .right-scroll-tools { right: 10px; bottom: 20px; }
+            .progress-container-vertical { display: none; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div class="sidebar-tools">
+        <button class="tool-btn" id="btn-theme" onclick="toggleTheme()" title="Cambia Modalità">🌓</button>
+        <button class="tool-btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="Schermo Intero">📺</button>
+    </div>
+
+    <div class="right-scroll-tools">
+        <button class="tool-btn" id="btn-scroll-top" onclick="scrollToTop()" title="Torna in Alto">▲</button>
+        <button class="tool-btn" id="btn-scroll-bottom" onclick="scrollToBottom()" title="Vai in Fondo">▼</button>
+    </div>
+
+    <div class="progress-container-vertical">
+        <div class="progress-bar-vertical" id="myBar"></div>
+    </div>
+
+    <header>
+        <h1>Biotecnologia, Patogeni e l'Evoluzione della Bioetica</h1>
+        <p>Un viaggio storico e scientifico tra virus, batteri, terapie e dilemmi morali.</p>
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#microbiologia">Virus e Batteri</a>
+            <a href="#malattie">Classificazione Malattie</a>
+            <a href="#vaccini">I Vaccini</a>
+            <a href="#lineatemp">Linea Temporale</a>
+            <a href="#storia-potere">Storia e Potere</a>
+            <a href="#cinetica">Cinetica Enzimatica</a>
+            <a href="#bioetica">Bioetica</a>
+        </div>
+       
+        <a href="costituzione.html" class="nav-it">
+            Costituzione e Bioetica
+            <img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg" alt="Bandiera Italiana">
+        </a>
+    </nav>
+
+    <div class="container">
+
+        <section id="microbiologia">
+            <h2>1. I Mattoni della Ricerca: Virus e Batteri</h2>
+            <img class="section-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000" alt="Laboratorio di Microbiologia">
+           
+            <p style="margin-bottom: 25px;">Le biotecnologie moderne nascono dallo studio dei microrganismi. Nonostante siano spesso visti solo come minacce, batteri e virus sono gli strumenti principali dell'ingegneria genetica.</p>
+           
+            <div class="grid">
+                <div class="card">
+                    <h3>🧫 I Batteri</h3>
+                    <p>In biotecnologia vengono usati come vere e proprie "fabbriche biologiche" capaci di replicare plasmidi ingegnerizzati (es. per l'insulina).</p>
+                </div>
+                <div class="card">
+                    <h3>🔬 I Virus</h3>
+                    <p>Opportunamente privati della loro carica patogena in laboratorio, diventano efficienti <strong>vettori virali</strong> per la terapia genica.</p>
+                </div>
+            </div>
+           
+            <div class="fun-fact-interactive">
+                <strong>💡 Pillola di Curiosità Interattiva:</strong> L'origine dell'insulina artificiale.
+                <br>
+                <button class="fun-fact-btn" onclick="toggleFact('fact-insulina')">Scopri di più</button>
+                <div id="fact-insulina" class="fun-fact-content">
+                    Prima del 1978, l'insulina per il diabete veniva estratta esclusivamente dal pancreas di maiali e bovini. Ne occorrevano migliaia per coprire il fabbisogno di pochi pazienti, con frequenti crisi allergiche. Oggi, grazie al DNA ricombinante inserito nel batterio <em>Escherichia coli</em>, viene prodotta in laboratorio purissima, sicura e in quantità illimitate.
+                </div>
+            </div>
+        </section>
+
+        <section id="malattie">
+            <h2>2. Le Sfide della Scienza: Classificazione delle Malattie</h2>
+            <img class="section-img" src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1000" alt="Ricerca sulle Malattie">
+           
+            <p style="margin-bottom: 25px;">La ricerca biotecnologica affronta i problemi di salute suddividendoli in base alla loro origine biologica e genetica per trovare cure mirate:</p>
+           
+            <div class="disease-box">
+                <h3>🧬 Malattie Genetiche</h3>
+                <p>Patologie causate da alterazioni o mutazioni del patrimonio genetico (DNA):</p>
+                <div class="disease-sublist">
+                    <ul>
+                        <li><strong>Fibrosi Cistica:</strong> Malattia ereditaria causata da una mutazione nel gene CFTR. Le biotecnologie cercano di correggerla tramite l'editing genetico.</li>
+                        <li><strong>Diabete:</strong> Patologia metabolica in cui la produzione di insulina è assente o difettosa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="disease-box">
+                <h3>🧫 Malattie Batteriche</h3>
+                <p>Infezioni causate da microrganismi unicellulari procarioti (batteri):</p>
+                <div class="disease-sublist">
+                    <ul>
+                        <li><strong>Tubercolosi (TB):</strong> Infezione polmonare causata dal batterio <em>Mycobacterium tuberculosis</em>, storicamente combattuta con il vaccino BCG.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="disease-box">
+                <h3>🔬 Malattie Virali</h3>
+                <p>Patologie scatenate da virus, entità biologiche che necessitano di una cellula ospite per replicarsi:</p>
+                <div class="disease-sublist">
+                    <ul>
+                        <li><strong>Papilloma Virus (HPV):</strong> Famiglia di virus correlata all'insorgenza di tumori, oggi prevenibile grazie a un vaccino proteico ricombinante.</li>
+                        <li><strong>HIV:</strong> Retrovirus che attacca il sistema immunitario, bersaglio di intense ricerche biotecnologiche per terapie sperimentali.</li>
+                        <li><strong>COVID-19:</strong> Malattia respiratoria causata dal virus SARS-CoV-2, caratterizzato dalla <strong>proteina Spike</strong> che è stata isolata in laboratorio per lo sviluppo dei moderni vaccini.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fun-fact-interactive">
+                <strong>💡 Pillola di Curiosità Interattiva:</strong> I virus giganti.
+                <br>
+                <button class="fun-fact-btn" onclick="toggleFact('fact-virus')">Scopri di più</button>
+                <div id="fact-virus" class="fun-fact-content">
+                    Esistono i cosiddetti "Mimivirus", scoperti nei primi anni 2000, che sono così grandi da poter essere visti al microscopio ottico tradizionale (normalmente serve quello elettronico). Hanno un genoma più grande di quello di molti batteri e possiedono persino dei "virus parassiti" che infettano loro stessi, chiamati virofagi!
+                </div>
+            </div>
+        </section>
+
+        <section id="vaccini">
+            <h2>3. L'Arma Biotecnologica: Tipologie di Vaccini</h2>
+            <img class="section-img" src="https://images.unsplash.com/photo-1618961734760-466979ce35b0?q=80&w=1000" alt="Sviluppo Vaccini">
+           
+            <div class="vaccine-list">
+                <div class="vaccine-type">
+                    <h3>1. Vaccini vivi attenuati</h3>
+                    <p>Prodotti a partire da agenti infettivi resi non patogeni (Es: Tubercolosi BCG).</p>
+                </div>
+                <div class="vaccine-type">
+                    <h3>2. Vaccini inattivati</h3>
+                    <p>Prodotti utilizzando virus o batteri uccisi tramite esposizioni a calore oppure con sostanze chimiche.</p>
+                </div>
+                <div class="vaccine-type">
+                    <h3>3. Vaccini ad agenti purificati</h3>
+                    <p>Prodotti attraverso tecniche di purificazione laboratoriali dei soli frammenti antigenici.</p>
+                </div>
+                <div class="vaccine-type">
+                    <h3>4. Vaccini ad anatossine</h3>
+                    <p>Prodotti utilizzando molecole tossiche evacuate e rese innocue provenienti dall'agente infettivo, sufficienti ad attivare le difese immunitarie.</p>
+                </div>
+                <div class="vaccine-type">
+                    <h3>5. Vaccini proteici ricombinanti (DNA ricombinante)</h3>
+                    <p>Prevedono l'inserimento di materiale genetico codificante l'antigene in microrganismi esterni che produrranno l'antigene; quest'ultimo verrà poi raccolto e purificato. Con questa tecnica non si ha nessun pericolo di contaminazione.</p>
+                    <span class="example-tag">Applicazione: Vaccino HPV e vaccini per il COVID-19 basati sulla proteina Spike purificata</span>
+                </div>
+                <div class="vaccine-type">
+                    <h3>6. Vaccini con vettori ricombinanti</h3>
+                    <p>Il vettore è un virus o un batterio apatogeno (reso innocuo) utilizzato come "navetta" per trasportare il gene di interesse del microrganismo bersaglio dentro le cellule.</p>
+                </div>
+            </div>
+
+            <div class="fun-fact-interactive">
+                <strong>💡 Pillola di Curiosità Interattiva:</strong> L'origine della parola "Vaccino".
+                <br>
+                <button class="fun-fact-btn" onclick="toggleFact('fact-vaccino-origin')">Scopri di più</button>
+                <div id="fact-vaccino-origin" class="fun-fact-content">
+                    Il termine deriva direttamente da <em>Vacca</em>. Nel 1796, il medico Edward Jenner notò che le mungitrici che contraevano il vaiolo bovino (una forma lieve) diventavano immuni al mortale vaiolo umano. Jenner prelevò del materiale dalle pustole delle mucche per infettare un bambino, inventando storicamente la prima immunizzazione su largissima scala.
+                </div>
+            </div>
+        </section>
+
+        <section id="lineatemp">
+            <h2>4. Linea Temporale: Storia e Scoperte</h2>
+            <img class="section-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000" alt="Storia della Scienza e Futuro">
+           
+            <p style="margin-bottom: 25px; color: var(--primary); font-weight: 600;">✨ Passa il mouse o clicca sulle date per aprire il quadro sul contesto storico dell'epoca!</p>
+           
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time-date" onmouseenter="showHistory(this)" onmouseleave="hideHistory(this)">Anno 1882</span>
+                    <div class="history-popup">
+                        <strong>📜 Contesto Storico (Fine '800):</strong> Siamo in piena Seconda Rivoluzione Industriale. L'urbanizzazione selvaggia richiede di frenare le grandi epidemie nelle città affollate e la microbiologia medica fa balzi da gigante.
+                    </div>
+                    <p><strong>Scoperta del bacillo della Tubercolosi:</strong> Robert Koch isola il batterio responsabile.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time-date" onmouseenter="showHistory(this)" onmouseleave="hideHistory(this)">Anno 1921</span>
+                    <div class="history-popup">
+                        <strong>📜 Contesto Storico (Primo Dopoguerra):</strong> Il mondo è uscito stremato dalla Prima Guerra Mondiale e dalla Spagnola. C'è un bisogno disperato di ricostruzione e i governi investono nella sanità pubblica di massa.
+                    </div>
+                    <p><strong>Primo vaccino contro la Tubercolosi (BCG):</strong> Utilizzato per la prima volta sull'uomo.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time-date" onmouseenter="showHistory(this)" onmouseleave="hideHistory(this)">Anno 1983</span>
+                    <div class="history-popup">
+                        <strong>📜 Contesto Storico (Anni '80):</strong> Piena Guerra Fredda. La comparsa improvvisa dell'HIV genera panico collettivo e forte stigma sociale, costringendo la bioetica a ridefinire rapidamente i diritti dei pazienti.
+                    </div>
+                    <p><strong>Isolamento dell'HIV:</strong> Viene identificato il virus responsabile dell'AIDS.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time-date" onmouseenter="showHistory(this)" onmouseleave="hideHistory(this)">Anno 1989</span>
+                    <div class="history-popup">
+                        <strong>📜 Contesto Storico:</strong> Caduta del Muro di Berlino. Inizia un'era di forte globalizzazione e la cooperazione scientifica internazionale decolla, ponendo le basi per il Progetto Genoma Umano.
+                    </div>
+                    <p><strong>Identificazione del gene della Fibrosi Cistica:</strong> Gli scienziati isolano il gene difettoso CFTR.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time-date" onmouseenter="showHistory(this)" onmouseleave="hideHistory(this)">Anno 2006</span>
+                    <div class="history-popup">
+                        <strong>📜 Contesto Storico (Anni 2000):</strong> Nascita dei primi Social Network e dello smartphone. La bioetica si concentra sulla privacy dei dati biologici e sulla proliferazione degli screening preventivi.
+                    </div>
+                    <p><strong>Approvazione del vaccino HPV:</strong> Primo vaccino progettato specificamente per prevenire lesioni tumorali.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time-date" onmouseenter="showHistory(this)" onmouseleave="hideHistory(this)">Anni 2020-2021</span>
+                    <div class="history-popup">
+                        <strong>📜 Contesto Storico (Era Moderna):</strong> Lockdown globali dovuti alla pandemia. Cresce il dibattito bioetico sui brevetti farmaceutici e sulla disuguaglianza di distribuzione tra paesi ricchi e poveri.
+                    </div>
+                    <p><strong>Pandemia di COVID-19 ed evoluzione dei vaccini:</strong> Sviluppo coordinato di piattaforme biotecnologiche per colpire la proteina Spike.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="storia-potere">
+            <h2>5. Scienza, Storia e Potere nel Novecento</h2>
+            <img class="section-img" src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1000" alt="Storia del Novecento e Medicina">
+           
+            <p style="margin-bottom: 25px;">Nel corso della prima metà del XX secolo, la biologia e la medicina si sono intrecciate profondamente con i grandi sconvolgimenti politici ed economici. I governi e i regimi totalitari hanno spesso usato il controllo della salute pubblica o teorie biologiche distorte come strumenti di propaganda e potere.</p>
+           
+            <div class="grid">
+                <div class="card" style="border-top-color: #64748b;">
+                    <h3>📜 Inizio '900: L'Illusione dell'Eugenetica</h3>
+                    <p>Prima ancora dei totalitarismi, nei primi del Novecento si diffonde in Occidente l'<strong>eugenetica</strong>. Nata con l'intento pseudo-scientifico di "migliorare" la specie umana, divenne rapidamente un pretesto per proporre la sterilizzazione forzata dei malati mentali o delle minoranze, gettando le basi biologiche per le future discriminazioni di Stato.</p>
+                </div>
+                <div class="card" style="border-top-color: #ef4444;">
+                    <h3>📉 La Crisi del '29: Patogeni e Povertà</h3>
+                    <p>Il crollo di Wall Street del 1929 non fu solo un disastro economico, ma causò una spaventosa crisi sanitaria. Il taglio dei fondi alla sanità pubblica, unito alla malnutrizione della Grande Depressione, provocò una nuova impennata di malattie infettive e batteriche (come la <strong>Tubercolosi</strong>), dimostrando come la diffusione dei patogeni sia legata alle condizioni socio-economiche.</p>
+                </div>
+                <div class="card" style="border-top-color: #1e3a8a;">
+                    <h3><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg" alt="Bandiera Italiana"> Il Fascismo: "Il numero è potenza"</h3>
+                    <p>Per il regime fascista, la salute dei cittadini era una questione di potenza nazionale: Mussolini avviò la "Battaglia demografica" coniando il celebre slogan <strong>"Il numero è potenza"</strong>. Lo Stato totalitario istituì l'ONMI e impose rigide politiche di sanità pubblica: la lotta contro malattie epidemiche come la <strong>Malaria</strong> (tramite la bonifica delle paludi) e le campagne di vaccinazione di massa erano usate per dimostrare l'efficienza e la forza del regime.</p>
+                </div>
+                <div class="card" style="border-top-color: #b91c1c;">
+                    <h3><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Germany.svg" alt="Bandiera Germania"> Il Nazismo: La Biologia come Ideologia</h3>
+                    <p>Il regime nazista rappresenta la deviazione più estrema della scienza: lo Stato si trasformò in una "biocrazia". Distorcendo le teorie evolutive (<strong>Darwinismo sociale</strong>), il Nazismo attuò l'eliminazione sistematica dei disabili (Programma <em>Aktion T4</em>) e usò i medici nei campi di concentramento per esperimenti atroci sugli esseri umani, considerati semplici cavie biologiche.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cinetica">
+            <h2>6. La Matematica nei Bioreattori: Cinetica di Michaelis-Menten</h2>
+            
+           
+            <p style="margin-bottom: 20px;">
+                Nello sviluppo delle biotecnologie industriali (come la produzione di insulina o anticorpi), è fondamentale quantificare la velocità con cui gli enzimi trasformano il substrato. La risposta matematica a questo comportamento biologico è data dall'equazione cinetica:
+            </p>
+
+            <div class="formula-box">
+                $$f(x) = \frac{V_{max} \cdot x}{K_m + x}$$
+            </div>
+
+            <p style="margin-bottom: 25px;">
+                Attraverso lo <strong>studio di funzione e il calcolo della derivata prima</strong>, possiamo interpretare matematicamente l'andamento della reazione biologica, dividendo il grafico in quattro momenti fondamentali:
+            </p>
+
+            <div class="grid-cinetica">
+                <div class="card">
+                    <h3>📍 L'Origine (0,0)</h3>
+                    <p>Se la concentrazione di substrato equivale a zero (\(x=0\)), la velocità è nulla. La reazione non può avere inizio in assenza di materia prima.</p>
+                </div>
+                <div class="card">
+                    <h3>📈 Salita Rapida</h3>
+                    <p>Nelle prime fasi il substrato è scarso e trova una grande quantità di enzimi liberi. La derivata prima positiva descrive questa pendenza ripida verso l'alto.</p>
+                </div>
+                <div class="card">
+                    <h3>🎯 Costante \(K_m\)</h3>
+                    <p>Rappresenta il valore sull'asse delle ascisse in corrispondenza del quale la velocità della reazione è esattamente pari a metà del suo valore massimo (\(\frac{1}{2}V_{max}\)).</p>
+                </div>
+                <div class="card">
+                    <h3>🛑 Saturazione (\(V_{max}\))</h3>
+                    <p>All'aumentare della sostanza, gli enzimi si occupano tutti. La crescita rallenta e la curva si stabilizza (asintoto orizzontale), tendendo a mantenere costante il valore massimo senza mai scendere.</p>
+                </div>
+            </div>
+
+            <div class="fun-fact-interactive" style="background: rgba(2, 132, 199, 0.05); border-color: var(--primary);">
+                <strong>🔍 Dietro le quinte: Matematica vs Biologia</strong>
+                <br>
+                <button class="fun-fact-btn" style="background: var(--primary);" onclick="toggleFact('fact-matematica-biologia')">Scopri la curiosità</button>
+                <div id="fact-matematica-biologia" class="fun-fact-content" style="border-top-color: rgba(2, 132, 199, 0.2);">
+                    <p><strong>La matematica che accelera la vita:</strong> Per l'analisi matematica astratta, questa funzione è un'<em>iperbole equilatera</em> con un ramo speculare nel semipiano negativo e un punto proibito (asintoto verticale) in \(x = -K_m\).</p>
+                    <p style="margin-top: 10px;">Per il biotecnologo e il farmacologo, invece, lo studio si applica rigorosamente nel dominio reale delle \(x \ge 0\). Questa formula permette di prevedere esattamente la velocità con cui un farmaco o un substrato viene metabolizzato dal corpo umano: un'alleanza numerica insospettabile al servizio della nostra salute!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="bioetica">
+            <h2>7. La Lente della Bioetica</h2>
+            <img class="section-img" src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?q=80&w=1000" alt="Etica e Bilanciamento Scientifico">
+           
+            <p>La bioetica moderna nasce storicamente proprio per rispondere agli orrori del Novecento. Nel <strong>1947</strong>, a seguito dei processi contro i medici nazisti, viene redatto il <strong>Codice di Norimberga</strong>, il primo documento internazionale a sancire l'obbligo del consenso informato e a stabilire i limiti invalicabili della ricerca scientifica. Oggi, la bioetica interviene per garantire che il progresso non calpesti la dignità umana:</p>
+            <br>
+            <ul>
+                <li><strong>Sperimentazione e Giustizia:</strong> Bilanciare la velocità delle approvazioni in stato di emergenza con la sicurezza clinica e l'accesso universale ai farmaci.</li>
+                <li><strong>Modifica del Genoma:</strong> Regolare l'editing genetico (es. CRISPR) per curare malattie letali come la Fibrosi Cistica o gestire patologie croniche, evitando derive eugenetiche e di selezione dei caratteri estetici.</li>
+                <li><strong>Autodeterminazione e Salute Pubblica:</strong> Risolvere il costante attrito tra la libertà di scelta del singolo individuo (es. l'obbligo vaccinale) e la tutela della salute della collettività di fronte alle epidemie.</li>
+            </ul>
+
+            <div class="fun-fact-interactive" style="background-color: rgba(240, 253, 244, 0.9); border-color: #22c55e;">
+                <strong>💡 Riflessione Bioetica Interattiva:</strong> Fin dove possiamo spingerci?
+                <br>
+                <button class="fun-fact-btn" style="background: #22c55e;" onclick="toggleFact('fact-bioetica-ref')">Mostra Spunto di Riflessione</button>
+                <div id="fact-bioetica-ref" class="fun-fact-content" style="border-top-color: #bbf7d0;">
+                    Il caso dell'editing del DNA sollecita un grande interrogativo: fino a che punto la manipolazione serve a curare un difetto invalidante (come nella Fibrosi Cistica) e quando rischia invece di trasformarsi in una selezione artificiale della specie, riproponendo in chiave moderna quelle derive eugenetiche che hanno drammaticamente segnato l'inizio del Novecento?
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Di Martino Luigi.</p>
+    </footer>
+
+    <script>
+        // Gestione della barra di avanzamento verticale e visibilità tasti
+        window.onscroll = function() { updateProgress() };
+
+        function updateProgress() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.height = scrolled + "%";
+        }
+
+        // Funzioni di Scroll (Inizio e Fine Pagina)
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToBottom() {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Funzione Dark Mode
+        function toggleTheme() {
+            var body = document.body;
+            var currentTheme = body.getAttribute("data-theme");
+            if (currentTheme === "dark") {
+                body.setAttribute("data-theme", "light");
+            } else {
+                body.setAttribute("data-theme", "dark");
+            }
+        }
+
+        // Funzione Schermo Intero (Fullscreen)
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    alert(`Errore nell'attivazione dello schermo intero: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Mostrare/nascondere le pillole di curiosità interattive
+        function toggleFact(id) {
+            var content = document.getElementById(id);
+            var btn = content.previousElementSibling;
+           
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                btn.textContent = "Scopri di più";
+                if(id === 'fact-matematica-biologia') { btn.textContent = "Scopri la curiosità"; }
+            } else {
+                content.style.display = "block";
+                btn.textContent = "Nascondi";
+            }
+        }
+
+        // Funzioni della timeline per visualizzare il contesto storico
+        function showHistory(element) {
+            var popup = element.nextElementSibling;
+            if(popup && popup.classList.contains('history-popup')) {
+                popup.style.display = 'block';
+            }
+        }
+
+        // Nascondere cronologia
+        function hideHistory(element) {
+            var popup = element.nextElementSibling;
+            if(popup && popup.classList.contains('history-popup')) {
+                popup.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
